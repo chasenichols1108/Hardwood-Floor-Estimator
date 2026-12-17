@@ -1,0 +1,127 @@
+S<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hardwood Floor Refinishing Estimator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Hardwood Floor Refinishing Estimator</h1>
+
+        <form id="estimateForm">
+
+            <div class="form-group">
+                <label for="customerName">Customer Name</label>
+                <input type="text" id="customerName">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email">
+            </div>
+
+            <div class="form-group">
+                <label for="squareFootage">Square Footage</label>
+                <input type="number" id="squareFootage">
+            </div>
+
+            <div class="form-group">
+                <label for="hardwoodType">Hardwood Type</label>
+                <select id="hardwoodType">
+                    <option>Unknown</option>
+                    <option>Red Oak</option>
+                    <option>White Oak</option>
+                    <option>Maple</option>
+                    <option>Hickory</option>
+                    <option>Pine</option>
+                    <option>Brazilian Cherry</option>
+                    <option>Engineered Hardwood</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="condition">Floor Condition</label>
+                <select id="condition">
+                    <option>Excellent</option>
+                    <option>Good</option>
+                    <option>Fair</option>
+                    <option>Poor</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Finish Type</label>
+
+                <label>
+                    <input type="radio" name="finish" value="Natural" checked>
+                    Natural Finish
+                </label>
+
+                <label>
+                    <input type="radio" name="finish" value="Stain">
+                    Stain
+                </label>
+            </div>
+
+            <div class="form-group hidden" id="stainSection">
+                <label for="stainColor">Stain Color</label>
+
+                <select id="stainColor">
+                    <option>Early American</option>
+                    <option>Special Walnut</option>
+                    <option>Dark Walnut</option>
+                    <option>Jacobean</option>
+                    <option>Ebony</option>
+                    <option>Provincial</option>
+                    <option>Golden Oak</option>
+                    <option>English Chestnut</option>
+                    <option>Weathered Oak</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="jobDescription">Job Description</label>
+
+                <textarea id="jobDescription" rows="6"></textarea>
+            </div>
+
+            <button type="button" id="estimateBtn">
+                Calculate Estimate
+            </button>
+
+        </form>
+
+        <div id="results">
+            <h2>Estimate Results</h2>
+
+            <p><strong>Customer:</strong> <span id="resultName"></span></p>
+            <p><strong>Square Footage:</strong> <span id="resultSqFt"></span></p>
+            <p><strong>Hardwood Type:</strong> <span id="resultWood"></span></p>
+            <p><strong>Condition:</strong> <span id="resultCondition"></span></p>
+            <p><strong>Finish:</strong> <span id="resultFinish"></span></p>
+
+            <h3>Estimated Cost</h3>
+            <p id="estimateCost">$0</p>
+
+            <p class="disclaimer">
+                This estimate is for planning purposes only.
+                Final pricing may vary after on-site inspection.
+            </p>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
