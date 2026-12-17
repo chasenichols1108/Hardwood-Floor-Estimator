@@ -1,4 +1,4 @@
-S<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -10,118 +10,213 @@ S<!DOCTYPE html>
 
     <div class="container">
 
-        <h1>Hardwood Floor Refinishing Estimator</h1>
+        <header>
+            <h1>Hardwood Floor Refinishing Estimator</h1>
+        </header>
 
         <form id="estimateForm">
 
-            <div class="form-group">
-                <label for="customerName">Customer Name</label>
-                <input type="text" id="customerName">
+            <!-- Customer Information -->
+            <section class="customer-section">
+
+                <h2>Customer Information</h2>
+
+                <div class="customer-grid">
+
+                    <div class="form-group">
+                        <label for="customerName">Customer Name</label>
+                        <input type="text" id="customerName">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email">
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Divider -->
+            <hr class="section-divider">
+
+            <!-- Flooring Project Details -->
+            <section class="project-section">
+
+                <h2>Flooring Project Details</h2>
+
+                <div class="project-grid">
+
+                    <!-- Left Side: Flooring Questions -->
+                    <div class="flooring-questions">
+
+                        <div class="form-group">
+                            <label for="squareFootage">
+                                Square Footage
+                            </label>
+
+                            <input
+                                type="number"
+                                id="squareFootage"
+                                min="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hardwoodType">
+                                Hardwood Type
+                            </label>
+
+                            <select id="hardwoodType">
+                                <option>Unknown</option>
+                                <option>Red Oak</option>
+                                <option>White Oak</option>
+                                <option>Maple</option>
+                                <option>Hickory</option>
+                                <option>Pine</option>
+                                <option>Brazilian Cherry</option>
+                                <option>Engineered Hardwood</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="condition">
+                                Floor Condition
+                            </label>
+
+                            <select id="condition">
+                                <option>Excellent</option>
+                                <option>Good</option>
+                                <option>Fair</option>
+                                <option>Poor</option>
+                            </select>
+                        </div>
+
+                        <fieldset class="form-group finish-group">
+
+                            <legend>Finish Type</legend>
+
+                            <label class="radio-option">
+                                <input
+                                    type="radio"
+                                    name="finish"
+                                    value="Natural"
+                                    checked>
+                                Natural Finish
+                            </label>
+
+                            <label class="radio-option">
+                                <input
+                                    type="radio"
+                                    name="finish"
+                                    value="Stain">
+                                Stain
+                            </label>
+
+                        </fieldset>
+
+                        <!-- Stain Color -->
+                        <div class="form-group hidden" id="stainSection">
+
+                            <label for="stainColor">
+                                Stain Color
+                            </label>
+
+                            <select id="stainColor">
+                                <option>Early American</option>
+                                <option>Special Walnut</option>
+                                <option>Dark Walnut</option>
+                                <option>Jacobean</option>
+                                <option>Ebony</option>
+                                <option>Provincial</option>
+                                <option>Golden Oak</option>
+                                <option>English Chestnut</option>
+                                <option>Weathered Oak</option>
+                                <option>Other</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Right Side: Job Description -->
+                    <div class="description-section">
+
+                        <label for="jobDescription">
+                            Job Description
+                        </label>
+
+                        <textarea
+                            id="jobDescription"
+                            rows="12"
+                            placeholder="Describe your flooring project, including any damage, repairs, or additional information."></textarea>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Calculate Estimate -->
+            <div class="button-section">
+
+                <button type="button" id="estimateBtn">
+                    Calculate Estimate
+                </button>
+
             </div>
-
-            <div class="form-group">
-                <label for="phone">Phone Number</label>
-                <input type="tel" id="phone">
-            </div>
-
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email">
-            </div>
-
-            <div class="form-group">
-                <label for="squareFootage">Square Footage</label>
-                <input type="number" id="squareFootage">
-            </div>
-
-            <div class="form-group">
-                <label for="hardwoodType">Hardwood Type</label>
-                <select id="hardwoodType">
-                    <option>Unknown</option>
-                    <option>Red Oak</option>
-                    <option>White Oak</option>
-                    <option>Maple</option>
-                    <option>Hickory</option>
-                    <option>Pine</option>
-                    <option>Brazilian Cherry</option>
-                    <option>Engineered Hardwood</option>
-                    <option>Other</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="condition">Floor Condition</label>
-                <select id="condition">
-                    <option>Excellent</option>
-                    <option>Good</option>
-                    <option>Fair</option>
-                    <option>Poor</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Finish Type</label>
-
-                <label>
-                    <input type="radio" name="finish" value="Natural" checked>
-                    Natural Finish
-                </label>
-
-                <label>
-                    <input type="radio" name="finish" value="Stain">
-                    Stain
-                </label>
-            </div>
-
-            <div class="form-group hidden" id="stainSection">
-                <label for="stainColor">Stain Color</label>
-
-                <select id="stainColor">
-                    <option>Early American</option>
-                    <option>Special Walnut</option>
-                    <option>Dark Walnut</option>
-                    <option>Jacobean</option>
-                    <option>Ebony</option>
-                    <option>Provincial</option>
-                    <option>Golden Oak</option>
-                    <option>English Chestnut</option>
-                    <option>Weathered Oak</option>
-                    <option>Other</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="jobDescription">Job Description</label>
-
-                <textarea id="jobDescription" rows="6"></textarea>
-            </div>
-
-            <button type="button" id="estimateBtn">
-                Calculate Estimate
-            </button>
 
         </form>
 
+                <!-- Estimate Results -->
         <div id="results">
+
             <h2>Estimate Results</h2>
 
-            <p><strong>Customer:</strong> <span id="resultName"></span></p>
-            <p><strong>Square Footage:</strong> <span id="resultSqFt"></span></p>
-            <p><strong>Hardwood Type:</strong> <span id="resultWood"></span></p>
-            <p><strong>Condition:</strong> <span id="resultCondition"></span></p>
-            <p><strong>Finish:</strong> <span id="resultFinish"></span></p>
+            <p>
+                <strong>Customer:</strong>
+                <span id="resultName"></span>
+            </p>
+
+            <p>
+                <strong>Square Footage:</strong>
+                <span id="resultSqFt"></span>
+            </p>
+
+            <p>
+                <strong>Hardwood Type:</strong>
+                <span id="resultWood"></span>
+            </p>
+
+            <p>
+                <strong>Condition:</strong>
+                <span id="resultCondition"></span>
+            </p>
+
+            <p>
+                <strong>Finish:</strong>
+                <span id="resultFinish"></span>
+            </p>
 
             <h3>Estimated Cost</h3>
+
             <p id="estimateCost">$0</p>
 
             <p class="disclaimer">
                 This estimate is for planning purposes only.
-                Final pricing may vary after on-site inspection.
+                Final pricing may vary after an on-site inspection.
             </p>
+
         </div>
 
     </div>
 
     <script src="script.js"></script>
+
 </body>
 </html>
